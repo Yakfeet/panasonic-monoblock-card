@@ -307,7 +307,7 @@ class PanasonicMonoblockCard extends WPBase {
     ].filter((i) => this._has(i[0]));
     const fanTxt = isNum(fanRpm) ? fmt(fanRpm, 0, ' rpm') : isNum(fanHz) ? fmt(fanHz, 0, ' Hz') : null;
     /* correctiewaarde: met teken, eenheid van de sensor zelf (K wordt °C) */
-    const rtcV = this._n('rtc_correction'), rtcU = (((this._hass.states[c.entities.rtc_correction] || {}).attributes || {}).unit_of_measurement || '').replace(/^K$/, '°C');
+    const rtcV = this._n('rtc_correction'), rtcU = esc((((this._hass.states[c.entities.rtc_correction] || {}).attributes || {}).unit_of_measurement || '').replace(/^K$/, '°C'));
     const rtcTxt = isNum(rtcV) ? (rtcV > 0 ? '+' : '') + fmt(rtcV, 1, rtcU ? ' ' + rtcU : '') : '–';
     const gridItems = [
       ['suction', t.suction, fmt(this._n('suction'), 0, ' °C')],
